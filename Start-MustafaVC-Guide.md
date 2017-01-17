@@ -4,10 +4,19 @@
 
 Mustafa is MVC framework. It use MVC design pattern and create for simple and fastest site doing.
 
-##Install
+##Installation
 
-Installation is very simple. Create your crystal project with "crystal init app project_name" command. Update your shards.yml file with following command.
-
+Installation is very simple. Create your crystal project with following command.
+```
+crystal init app project_name
+```
+Update your shards.yml file with following command.
+```
+dependencies:
+  mustafa:
+    github: guvencenanguvenal/mustafa
+    branch: master
+```
 
 
 
