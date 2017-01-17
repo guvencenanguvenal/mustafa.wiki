@@ -17,6 +17,7 @@ dependencies:
     github: guvencenanguvenal/mustafa
     branch: master
 ```
+And run `shards install` command on terminal.
 
-
+Mustafa is already to build your MVC app.
 
