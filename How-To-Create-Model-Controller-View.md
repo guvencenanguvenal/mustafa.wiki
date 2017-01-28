@@ -10,6 +10,13 @@ Add directory under ./src/yourproject
 
 ##Model
 
+Model is point which is DB connction. This class has method to use to controller.
+
+Example for model;
+
+ 
+
+
 
 ##Controller
 
