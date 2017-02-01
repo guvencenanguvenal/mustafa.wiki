@@ -75,3 +75,16 @@ def insert(table : String, values : Array(DB::Any))
 def delete(table : String, where = "false")
  ```
 
+####Guide return value
+
+ ```
+puts return_val[row_count(Int32)][column_name(String)] #=> column_value
+ ```
+
+Example;
+
+ ```
+puts return_val[0]["name"] #=> 0. row "name" column
+ ```
+
+
