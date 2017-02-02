@@ -19,7 +19,7 @@ First of all you should open connection with DB.
  ```
 Library::Database.open
 #or
-Library::Database.open("localhost", "username", "password", "schemaname")
+Library::Database.open("mysql://#{user}@#{host}/#{schema}", Library::DatabaseType::Mysql)
  ```
 
 to get db instance you should use "db" method.
@@ -86,5 +86,4 @@ Example;
  ```
 puts return_val[0]["name"] #=> 0. row "name" column
  ```
-
 
