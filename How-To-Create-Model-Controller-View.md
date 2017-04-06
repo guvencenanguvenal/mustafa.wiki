@@ -14,8 +14,10 @@ Model is point which is DB connction. This class has method to use to controller
 
 Example for model;
 
- ```
+```crystal
 class Welcomemodel < Core::Model
+  init Welcomemodel, Core::Model::Scope::Singleton
+
   def hello
     puts "hello"
   end
@@ -33,15 +35,21 @@ Controller is base class on Mustafa MVC. This class is router for application. I
 
 Example for controller;
 
- ```
+```crystal
 class Welcomecontroller < Core::Controller
   init Welcomecontroller
 
-  load_model "Welcomemodel"
-
   action "index" do
-    welcomemodel.hello  #put terminal hello before load view
-    load_view Welcomeview, "Mustafa'ya Hosgeldin"
+  
+    Core.loader.library(Customlib) do |library|
+      library.foo
+    end
+  
+    Core.loader.model(Welcomemodel) do |model|
+      model.hello
+    end
+  
+    Core.loader.view(self, Welcomeview)
   end
 end
 ```
@@ -64,7 +72,7 @@ View is your visible component.
 
 If your view is base view (non_parametric, only html or text), you can use init_base_view class_name, "filename.ecr" on controller's ".cr" file.
 
- ```
+```crystal
 init_base_view Welcomeview, "Welcome.ecr"
 
 class Welcomecontroller < Core::Controller
@@ -76,12 +84,14 @@ end
 
 Or you can create your complex views;
 
-```
+```crystal
 class Welcomeview < Core::View
-  init "Welcome.ecr", name
-
+  init "Welcome.ecr"
+  
   def load
-     Library.log.add("Call welcomeview")
+    if (view_params["key"] == "value")
+      puts "hello"                      #put hello on terminal
+    end
   end
 end
 ```
