@@ -1,4 +1,4 @@
-##Getting Started
+## Getting Started
 
 Add directory under ./src/yourproject
 
@@ -8,7 +8,7 @@ Add directory under ./src/yourproject
 
 /controller *this directory for yourcontroller.cr files*
 
-##Model
+## Model
 
 Model is point which is DB connction. This class has method to use to controller.
 
@@ -29,7 +29,7 @@ hello method is called controller. Method doesn't call direct.
 *Entity model is developing*
 
 
-##Controller
+## Controller
 
 Controller is base class on Mustafa MVC. This class is router for application. It call model and show view.
 
@@ -66,7 +66,7 @@ Load View has two parameter. First parameter is view class name, second paramete
 load_view View_class_name, param1, param2, param3 .....
 
 
-##View
+## View
 
 View is your visible component.
 
