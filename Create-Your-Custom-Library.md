@@ -29,6 +29,8 @@ class Customlib < Core::Library
 end
 ```
 
+## Use Custom Library on Controller
+
 You can use your custom libraries on controller with loader.
 
 ```crystal
