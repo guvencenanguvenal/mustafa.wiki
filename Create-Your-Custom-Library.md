@@ -39,13 +39,13 @@ class Welcomecontroller < Core::Controller
 
   action "index" do
     Core.loader.library(Customlib) do |library|
-      library.hello
+      library.as(Customlib).hello
     end
     
     #OR
 
     library = Core.loader.library(Customlib)
-    library.hello
+    library.as(Customlib).hello
   end
 end
 ```
