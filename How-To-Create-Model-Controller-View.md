@@ -42,11 +42,11 @@ class Welcomecontroller < Core::Controller
   action "index" do
   
     Core.loader.library(Customlib) do |library|
-      library.foo
+      library.as(Customlib).foo
     end
   
     Core.loader.model(Welcomemodel) do |model|
-      model.hello
+      model.as(Welcomemodel).hello
     end
   
     Core.loader.view(self, Welcomeview)
