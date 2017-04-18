@@ -1,0 +1,57 @@
+## Getting Started
+
+If you don't create a component again, you can create own Mustafa User Control.
+
+/usercontrol      *this directory for yourusercontrol.cr and example.ecr, example2.ecr ... files*
+
+## What is Mustafa User Control
+
+Mustafa User Control is ECR system.
+
+## How to create own Mustafa User Control
+
++Create ControlModul.cr file.
++Naming your user control module.
++Create class to definition your control.
++Create ECR file definition your control's view.
+
+Example;
+
+```crystal
+module Bootstrap
+  class BootButton < Mustafa::Core::Control
+    init "BootstrapButton.ecr", { id: String, class_val: String, type_val: String, text: String }, "", { id: "mustafaBootstrapButton", class_val: "btn btn-default", type_val: "submit", text: "Mustafa Bootstrap Button" }
+  end
+
+  class BootAlert < Mustafa::Core::Control
+    init "BootstrapAlert.ecr", { id: String, class_val: String, role: String, text: String, dismissible: Bool }, "", { id: "mustafaBootstrapAlert", class_val: "alert alert-info", role: "alert", text: "Mustafa Alert!", dismissible: false }
+  end
+
+  class BootPanel < Mustafa::Core::Control
+    init "BootstrapPanel.ecr", { id: String, class_val: String, heading_enable: Bool, heading: String, body: String }, "", { id: "mustafaBootstrapPanel", class_val: "panel panel-default", heading_enable: true, heading: "Mustafa Panel", body: "Mustafa Panel Body" }
+  end
+end
+```
+
+Example ECR files;
+
+Button
+
+```
+<button type="<%=@type%>" class="<%=@class%>"><%=@text%></button>
+```
+
+Panel
+
+```
+<div class="<%=@class_val%>">
+  <%- if @heading_enable -%>
+  <div class="panel-heading">
+    <h3 class="panel-title"><%=@heading%></h3>
+  </div>
+  <%- end -%>
+  <div class="panel-body">
+    <%=@body%>
+  </div>
+</div>
+```
