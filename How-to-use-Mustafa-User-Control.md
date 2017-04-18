@@ -103,3 +103,13 @@ class Welcomeview < Core::View
     end
 end
 ```
+
+## How to use on ECR files
+
+You must use @view_controls["UserControlName"].
+
+Example ECR file;
+
+```
+<%= @view_controls["Deneme"].to_s %> 
+```
