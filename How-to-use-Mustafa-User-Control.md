@@ -15,6 +15,21 @@ Mustafa User Control is a ECR system.
 +Create class to definition your control.
 +Create ECR file definition your control's view.
 
+How to create user control
+
+```crystal
+module Bootstrap
+  class Yourusercontrol < Mustafa::Core::Control
+    init "Usercontrolecrfilename.ecr", { property1: String, property2: Bool }, "alert(\"your control's scripts.\")", { property1: "property1 default value" }
+    # init(filename (String), properties (Hash), script (String !is not mandatory), properties_default_values (String !!is not mandatory))
+  end
+
+  ## another controls
+  #
+  #
+end
+```
+
 Example;
 
 ```crystal
