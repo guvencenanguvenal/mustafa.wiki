@@ -55,3 +55,5 @@ Panel
   </div>
 </div>
 ```
+
+>Note: ECR files must be in ./Config::CONTROL_PATH/filename.ecr directory.
