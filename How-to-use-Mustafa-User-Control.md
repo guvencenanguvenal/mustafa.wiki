@@ -6,7 +6,7 @@ If you don't create a component again, you can create own Mustafa User Control.
 
 ## What is Mustafa User Control
 
-Mustafa User Control is ECR system.
+Mustafa User Control is a ECR system.
 
 ## How to create own Mustafa User Control
 
@@ -57,3 +57,49 @@ Panel
 ```
 
 >Note: ECR files must be in ./Config::CONTROL_PATH/filename.ecr directory.
+
+## How to use on View
+
+You must include usercontrol on your view.
+
+Example single include;
+
+```crystal
+include Bootstrap
+
+### Some Code...
+
+Core.loader.view(self, Viewclass) do |view|
+    view.add_user_control("UserControlName", Bootstrap::BootButton) do |control|
+        control.as(Bootstrap::BootButton).text = "Example Control"
+    end
+end
+```
+
+Example multiple include;
+
+```crystal
+include Bootstrap
+
+### Some Code...
+
+Core.loader.view(self, Viewclass) do |view|
+    view.add_user_controls({ "Button" => Bootstrap::BootButton, "Panel" => Bootstrap::BootPanel })
+end
+```
+
+Example include on view class;
+
+```crystal
+class Welcomeview < Core::View  
+    init "Welcome.ecr"
+
+    include Bootstrap
+
+    def load
+        @view_controls["Button"] = Bootstrap::BootButton.new.load("id", "btn btn-primary", "submit", "Text") #create with values
+        ## OR
+        @view_controls["Button"] = Bootstrap::BootButton.new
+    end
+end
+```
